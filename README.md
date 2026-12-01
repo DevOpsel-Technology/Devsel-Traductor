@@ -1,6 +1,6 @@
 # Traductor PDF
 
-Aplicación de escritorio para leer PDF y traducir una palabra o línea sin modificar el documento original. Está construida con Tauri 2, Vite y PDF.js.
+Aplicación de escritorio para Windows que permite leer PDF y traducir una palabra o línea sin modificar el documento original. Está construida con Tauri 2, Vite y PDF.js.
 
 ## Descargas
 
@@ -12,11 +12,7 @@ Aplicación de escritorio para leer PDF y traducir una palabra o línea sin modi
 
 Windows sin firma digital.
 
-[Android ARM64: descargar APK (.apk)](https://github.com/DevOpsel-Technology/Devsel-Traductor/releases/download/android-actual/TraductorPDF-Android-ARM64-prueba.apk)
-
-Android con firma de depuración. El archivo de la descarga se sustituye al publicar una compilación válida de `main`; hasta entonces puede corresponder a una compilación anterior.
-
-La instalación y el funcionamiento aún necesitan validarse en cada plataforma. Windows puede mostrar una advertencia de editor desconocido. En la versión portátil, extrae el ZIP y ejecuta `traductor-pdf.exe`; requiere Microsoft Edge WebView2 Runtime. Android puede pedir permiso para instalar aplicaciones desde la fuente de descarga; el APK aún no se ha verificado en un móvil o emulador. 
+La instalación y el funcionamiento aún necesitan validarse. Windows puede mostrar una advertencia de editor desconocido. En la versión portátil, extrae el ZIP y ejecuta `traductor-pdf.exe`; requiere Microsoft Edge WebView2 Runtime.
 
 ## Funciones y limitaciones
 
@@ -48,9 +44,7 @@ Los paquetes de Windows se generan en `src-tauri/target/release/bundle/`. Las ve
 
 ## Publicaciones y compilación continua
 
-GitHub Actions ejecuta pruebas y prepara compilaciones de Windows y Android. Los descargables de Windows están en el repositorio y el APK de prueba de Android está publicado en **Releases**.
-
-Los APK de Android son compilaciones de depuración; no hay firma de lanzamiento para Android.
+GitHub Actions ejecuta pruebas y compila la aplicación para Windows. Los descargables de Windows están en el repositorio.
 
 ## API y almacenamiento
 
@@ -65,7 +59,7 @@ npm test
 npm run build
 ```
 
-Las pruebas automatizadas no sustituyen la comprobación de los instaladores en Windows y Android ni una prueba real de conexión con cada proveedor. La configuración fija de modelos puede necesitar actualización si un proveedor cambia su disponibilidad.
+Las pruebas automatizadas no sustituyen la comprobación de los instaladores en Windows ni una prueba real de conexión con cada proveedor. La configuración fija de modelos puede necesitar actualización si un proveedor cambia su disponibilidad.
 
 ## Licencia
 
@@ -75,4 +69,4 @@ Este proyecto se distribuye bajo la licencia [MIT](./LICENSE).
 
 Al enviar una etiqueta como `v0.1.0`, el workflow de release comprueba las versiones de la etiqueta, package.json, Cargo.toml y la configuración Tauri, compila los paquetes de escritorio configurados en el workflow y crea un borrador de GitHub Release con instaladores, ZIP portable de Windows, notas generadas y SHA256SUMS.txt. El borrador debe revisarse y publicarse manualmente. Verifica los hashes con `sha256sum -c SHA256SUMS.txt`.
 
-Los artefactos de Windows no tienen firma digital y el workflow no prueba su instalación. Android dispone de una publicación de prueba separada con un APK de depuración, no de una versión firmada para lanzamiento. Antes de publicar: probar instalación y flujo de lectura en Windows y Android, y configurar firma de Windows y firma de lanzamiento para Android, revisar las notas y comprobar los hashes. El portable necesita WebView2 instalado; si no abre, instala Microsoft Edge WebView2 Runtime desde Microsoft. El instalador Tauri gestiona su requisito de WebView2. No hay actualizaciones automáticas: consulta GitHub Releases para nuevas versiones.
+Los artefactos de Windows no tienen firma digital y el workflow no prueba su instalación. Antes de publicar: probar instalación y flujo de lectura en Windows, configurar la firma de Windows, revisar las notas y comprobar los hashes. El portable necesita WebView2 instalado; si no abre, instala Microsoft Edge WebView2 Runtime desde Microsoft. El instalador Tauri gestiona su requisito de WebView2. No hay actualizaciones automáticas: consulta GitHub Releases para nuevas versiones.

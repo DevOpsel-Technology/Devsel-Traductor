@@ -61,7 +61,7 @@ Las versiones de `package.json`, `src-tauri/Cargo.toml` y
 - Correcciones de traducción y de interfaz.
 - Mejoras de accesibilidad y de rendimiento.
 - Compatibilidad con más proveedores de API.
-- Pruebas en Windows, macOS o Android, indicando plataforma y versión.
+- Pruebas en Windows, indicando versión y pasos seguidos.
 
 ## Estilo de commits
 
@@ -77,8 +77,7 @@ docs: aclarar los requisitos de Tauri en Windows
 
 - Un Pull Request debe pasar las comprobaciones automáticas.
 - Los cambios se revisan antes de integrarse en `main`.
-- Las compilaciones de Android son de depuración y no llevan firma de
-  lanzamiento; no se aceptan APK con firma propia.
+- Los instaladores se revisan antes de integrarse en `main`.
 
 ## Licencia
 

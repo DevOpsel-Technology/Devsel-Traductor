@@ -8,10 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "tauri": "tauri",
-    "test": "node --test",
-    "android:init": "tauri android init",
-    "android:dev": "tauri android dev",
-    "android:build": "tauri android build --apk"
+    "test": "node --test"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",

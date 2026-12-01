@@ -1,4 +1,4 @@
-name: Build applications
+name: Build Windows application
 
 on:
   push:
@@ -8,11 +8,7 @@ on:
 jobs:
   desktop:
     timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,7 +20,6 @@ jobs:
       - run: npm test
       - run: npm run tauri build
       - name: Empaquetar portable de Windows
-        if: matrix.os == 'windows-latest'
         shell: pwsh
         run: |
           # Publicar siempre el ejecutable generado por esta misma compilación.
@@ -33,81 +28,6 @@ jobs:
           Compress-Archive -LiteralPath $exe -DestinationPath 'src-tauri/target/release/bundle/TraductorPDF-Windows-x64-portable.zip' -Force
       - uses: actions/upload-artifact@v4
         with:
-          name: traductor-${{ matrix.os }}
+          name: traductor-windows
           path: src-tauri/target/release/bundle/
           if-no-files-found: error
-
-  android:
-    runs-on: ubuntu-latest
-    # La APK se publica desde el mismo trabajo que la compila, sin depender de otro workflow.
-    permissions:
-      contents: write
-    concurrency:
-      group: android-${{ github.ref }}
-      cancel-in-progress: true
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
-      - uses: android-actions/setup-android@v4
-        with:
-          packages: platform-tools
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-linux-android
-      - run: sdkmanager "ndk;27.2.12479018"
-      - run: echo "NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
-      - run: npm ci
-      - run: npm run tauri android init -- --ci --skip-targets-install
-      - run: npm run tauri icon app-icon.png
-      - run: npm run tauri android build -- --debug --apk --target aarch64 --ci
-      - uses: actions/upload-artifact@v4
-        with:
-          name: traductor-android-debug
-          path: src-tauri/gen/android/app/build/outputs/apk/**/*.apk
-          if-no-files-found: error
-
-      - name: Publicar APK Android validada
-        # En PR se valida la compilación; solo los push y lanzamientos manuales de main publican.
-        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          BUILD_SHA: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          # Una ejecución antigua no debe sobrescribir el APK más reciente.
-          current_sha=$(gh api "repos/$GH_REPO/branches/main" --jq '.commit.sha')
-          if [ "$current_sha" != "$BUILD_SHA" ]; then
-            echo "Se omite publicación: main avanzó durante la compilación"
-            exit 0
-          fi
-
-          mapfile -d '' apks < <(find src-tauri/gen/android/app/build/outputs/apk -type f -name '*.apk' -print0)
-          test "${#apks[@]}" -eq 1
-          test -s "${apks[0]}"
-          mkdir -p android-release
-          cp "${apks[0]}" android-release/TraductorPDF-Android-ARM64-prueba.apk
-          (cd android-release && sha256sum TraductorPDF-Android-ARM64-prueba.apk > SHA256SUMS-Android.txt)
-
-          # Usar un nombre estable para que el README pueda enlazar siempre a la versión actual.
-          tag=android-actual
-          if ! gh release view "$tag" >/dev/null 2>&1; then
-            gh release create "$tag" --target "$BUILD_SHA" --prerelease \
-              --title "Android: compilación actual" \
-              --notes "APK ARM64 de depuración. Código fuente: $BUILD_SHA. Pendiente de validar en dispositivo."
-          fi
-
-          gh release upload "$tag" android-release/* --clobber
-          gh release edit "$tag" --target "$BUILD_SHA" \
-            --notes "APK ARM64 de depuración. Código fuente: $BUILD_SHA. Pendiente de validar en dispositivo."
-          # Comprobar que el archivo está registrado como recurso de la release.
-          gh release view "$tag" --json assets --jq '.assets[].name' |
-            grep -Fxq 'TraductorPDF-Android-ARM64-prueba.apk'
