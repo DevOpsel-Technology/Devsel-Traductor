@@ -6,13 +6,13 @@ Aplicación de escritorio para leer PDF y traducir una palabra o línea sin modi
 
 **Versión de prueba**
 
-[Windows x64: instalador (.exe)](https://github.com/DevOpsel-Tech/Devsel-Traductor/raw/refs/heads/main/downloads/TraductorPDF-Windows-x64-setup.exe)
+[Windows x64: instalador (.exe)](https://github.com/DevOpsel-Technology/Devsel-Traductor/raw/refs/heads/main/downloads/TraductorPDF-Windows-x64-setup.exe)
 
-[Windows x64: portátil (.zip)](https://github.com/DevOpsel-Tech/Devsel-Traductor/raw/refs/heads/main/downloads/TraductorPDF-Windows-x64-portable.zip)
+[Windows x64: portátil (.zip)](https://github.com/DevOpsel-Technology/Devsel-Traductor/raw/refs/heads/main/downloads/TraductorPDF-Windows-x64-portable.zip)
 
 Windows sin firma digital.
 
-[Android ARM64: descargar APK (.apk)](https://github.com/DevOpsel-Tech/Devsel-Traductor/releases/download/android-actual/TraductorPDF-Android-ARM64-prueba.apk)
+[Android ARM64: descargar APK (.apk)](https://github.com/DevOpsel-Technology/Devsel-Traductor/releases/download/android-actual/TraductorPDF-Android-ARM64-prueba.apk)
 
 Android con firma de depuración. El archivo de la descarga se sustituye al publicar una compilación válida de `main`; hasta entonces puede corresponder a una compilación anterior.
 
